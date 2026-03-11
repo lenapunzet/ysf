@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Youth Speak Forum – Engagement Challenge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Example font similar to the banner -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ysf-purple: #4b2c82; /* approximate purple from the banner */
+      --ysf-yellow: #f7c948;
+      --ysf-light: #f5f3ff;
+      --ysf-green: #35b56a;
+      --ysf-white: #ffffff;
+      --ysf-grey: #e0e0f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--ysf-purple);
+      color: var(--ysf-white);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(10, 5, 40, 0.9);
+      border-radius: 18px;
+      padding: 24px 24px 32px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .title-block h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .title-block p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--ysf-yellow);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .logo-block {
+      text-align: right;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .logo-block .logo-line {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-block .sub {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    /* Overview grid */
+    #overview-view {
+      margin-top: 8px;
+    }
+
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .goal-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .goal-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .goal-proof {
+      font-size: 0.8rem;
+      opacity: 0.85;
+    }
+
+    .goal-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .status-completed {
+      background: rgba(53, 181, 106, 0.15);
+      border-color: var(--ysf-green);
+      color: var(--ysf-green);
+    }
+
+    .status-pending {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ysf-light);
+    }
+
+    .goal-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary {
+      background: var(--ysf-yellow);
+      color: #2b1b4f;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ysf-white);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .check-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--ysf-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--ysf-green);
+    }
+
+    /* Detail view */
+    #detail-view {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .detail-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .detail-proof {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .detail-body {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input[type="file"] {
+      font-size: 0.8rem;
+      color: var(--ysf-light);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 10px;
+      background: rgba(5, 5, 30, 0.9);
+      color: var(--ysf-white);
+      font-size: 0.85rem;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--ysf-yellow);
+    }
+
+    .helper-text {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .word-count {
+      font-size: 0.75rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    .detail-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-complete {
+      background: var(--ysf-green);
+      color: #04110a;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-complete:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .info-badge {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .message.success {
+      color: var(--ysf-green);
+    }
+
+    .message.error {
+      color: #ff8b8b;
+    }
+
+    @media (max-width: 640px) {
+      .detail-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .logo-block {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="title-block">
+        <div class="tagline">Big Ideas. Real Opportunities.</div>
+        <h1>Youth Speak Forum 2026</h1>
+        <p>Engagement Challenge – United Nations Headquarters</p>
+      </div>
+      <div class="logo-block">
+        <div class="logo-line">UNIDO</div>
+        <div class="sub">United Nations Industrial Development Organization</div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW VIEW -->
+    <section id="overview-view">
+      <h2 class="section-title">Choose a challenge and complete it</h2>
+      <p class="helper-text">
+        Click on a goal to open it, upload a photo and/or write a short reflection.  
+        Once you have either uploaded at least one photo or written at least 50 words, you can mark the goal as completed.
+      </p>
+
+      <div class="goals-grid" id="goals-grid">
+        <!-- Cards are injected by JavaScript -->
+      </div>
+    </section>
+
+    <!-- DETAIL VIEW -->
+    <section id="detail-view">
+      <div class="detail-header">
+        <div>
+          <div class="tagline">Goal detail</div>
+          <div class="detail-title" id="detail-title"></div>
+        </div>
+        <button class="btn-secondary" id="back-to-overview">&larr; Back to all goals</button>
+      </div>
+
+      <p class="detail-proof" id="detail-proof"></p>
+
+      <div class="detail-body">
+        <div>
+          <label for="photo-input">Upload photo(s) as proof (optional)</label>
+          <input type="file" id="photo-input" accept="image/*" multiple />
+          <p class="helper-text">
+            You can upload one or more photos. At least one photo <strong>or</strong> a text of 50+ words is required to complete this goal.
+          </p>
+        </div>
+
+        <div>
+          <label for="reflection-text">Write your short reflection (optional)</label>
+          <textarea id="reflection-text" placeholder="Write your reflection here in English..."></textarea>
+          <div class="word-count" id="word-count">0 words</div>
+          <p class="helper-text">
+            Minimum for completion via text: <strong>50 words</strong>.
+          </p>
+        </div>
+
+        <div class="detail-footer">
+          <div class="info-badge">
+            Completion rule: at least <strong>one photo</strong> OR at least <strong>50 words</strong>.
+          </div>
+          <button class="btn-complete" id="complete-goal-btn" disabled>
+            <span class="check-icon">&#10003;</span>
+            Mark goal as completed &amp; send
+          </button>
+        </div>
+
+        <div id="detail-message" class="message" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.emailjs.com/sdk/3.11.0/email.min.js"></script>
+  <script>
+    // =========================
+    // 1. CONFIGURE EMAILJS HERE
+    // =========================
+    // 1) Create an account at https://www.emailjs.com
+    // 2) Create an email service and a template
+    // 3) Replace the placeholders below with your IDs
+
+    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY_HERE";
+    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID_HERE";
+    const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID_HERE";
+
+    // Initialize EmailJS
+    (function() {
+      if (EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY_HERE") {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+      }
+    })();
+
+    // =========================
+    // 2. GOALS DATA (from Word)
+    // =========================
+    const goals = [
+      {
+        id: "goal-un-photo",
+        title: "Take a photo of yourself with at least 3 other people in front of the UN building",
+        proof: "Upload a photo."
+      },
+      {
+        id: "goal-talk-studies",
+        title: "Talk with someone about their studies or work",
+        proof: "Write a short text about how their studies/profession is similar to your own and how it is different. How can you complement each other?"
+      },
+      {
+        id: "goal-linkedin-connect",
+        title: "Connect on LinkedIn with at least 7 people",
+        proof: "Upload a screenshot and write a short text about how you connected with those people."
+      },
+      {
+        id: "goal-unido-brainstorm",
+        title: "Get familiar with UNIDO projects in the brainstorming space and brainstorm",
+        proof: "Write a short text about the idea(s) you came up with."
+      },
+      {
+        id: "goal-same-career",
+        title: "Find someone who has the same career aspirations as you and exchange ideas",
+        proof: "Upload a photo and write a short reflection on the conversation."
+      },
+      {
+        id: "goal-ask-advice",
+        title: "Ask someone for advice",
+        proof: "Write a short reflection on the conversation."
+      },
+      {
+        id: "goal-give-advice",
+        title: "Give someone advice",
+        proof: "Write a short reflection on the conversation."
+      },
+      {
+        id: "goal-ask-question-event",
+        title: "Ask an interesting question or make a contribution during one of the interactive events",
+        proof: "Write a short description of the question you asked or the contribution you made."
+      },
+      {
+        id: "goal-different-culture",
+        title: "Talk with someone from a different cultural background about how your backgrounds shape your perspective on one of the issues discussed during the event",
+        proof: "Write a short reflection on the conversation."
+      },
+      {
+        id: "goal-same-hobby",
+        title: "Find someone who has the same hobby as you and have a conversation with them",
+        proof: "Write a short reflection on the conversation."
+      },
+      {
+        id: "goal-linkedin-idea",
+        title: "Write a message to at least one person on LinkedIn, proposing a new idea",
+        proof: "Upload a screenshot and write a short explanation of how you came up with the idea."
+      },
+      {
+        id: "goal-sdgs",
+        title: "Learn about the Sustainable Development Goals",
+        proof: "Write a short reflection on what they are aiming to achieve."
+      },
+      {
+        id: "goal-unido-values",
+        title: "Learn about the values and specific goals of UNIDO",
+        proof: "Write a short reflection on their goals and values."
+      }
+    ];
+
+    // =========================
+    // 3. STATE & DOM ELEMENTS
+    // =========================
+    const overviewView = document.getElementById("overview-view");
+    const detailView = document.getElementById("detail-view");
+    const goalsGrid = document.getElementById("goals-grid");
+
+    const detailTitle = document.getElementById("detail-title");
+    const detailProof = document.getElementById("detail-proof");
+    const backToOverviewBtn = document.getElementById("back-to-overview");
+    const photoInput = document.getElementById("photo-input");
+    const reflectionText = document.getElementById("reflection-text");
+    const wordCountEl = document.getElementById("word-count");
+    const completeGoalBtn = document.getElementById("complete-goal-btn");
+    const detailMessage = document.getElementById("detail-message");
+
+    const LOCAL_STORAGE_KEY = "ysf_engagement_completed_goals";
+    let completedGoals = loadCompletedGoals();
+    let currentGoalId = null;
+
+    function loadCompletedGoals() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCompletedGoals() {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(completedGoals));
+    }
+
+    // =========================
+    // 4. RENDER OVERVIEW
+    // =========================
+    function renderGoalsOverview() {
+      goalsGrid.innerHTML = "";
+      goals.forEach(goal => {
+        const card = document.createElement("div");
+        card.className = "goal-card";
+
+        const titleEl = document.createElement("div");
+        titleEl.className = "goal-title";
+        titleEl.textContent = goal.title;
+
+        const proofEl = document.createElement("div");
+        proofEl.className = "goal-proof";
+        proofEl.textContent = goal.proof;
+
+        const statusWrapper = document.createElement("div");
+        statusWrapper.className = "goal-status";
+
+        const statusPill = document.createElement("span");
+        statusPill.className = "status-pill";
+
+        const isCompleted = completedGoals.includes(goal.id);
+        if (isCompleted) {
+          statusPill.classList.add("status-completed");
+          statusPill.textContent = "Completed";
+        } else {
+          statusPill.classList.add("status-pending");
+          statusPill.textContent = "Pending";
+        }
+
+        statusWrapper.appendChild(statusPill);
+
+        if (isCompleted) {
+          const check = document.createElement("span");
+          check.className = "check-icon";
+          check.innerHTML = "&#10003;";
+          statusWrapper.appendChild(check);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "goal-actions";
+
+        const openBtn = document.createElement("button");
+        openBtn.className = "btn-primary";
+        openBtn.textContent = "Open goal";
+        openBtn.addEventListener("click", () => openGoalDetail(goal.id));
+
+        actions.appendChild(openBtn);
+
+        card.appendChild(titleEl);
+        card.appendChild(proofEl);
+        card.appendChild(statusWrapper);
+        card.appendChild(actions);
+
+        goalsGrid.appendChild(card);
+      });
+    }
+
+    // =========================
+    // 5. DETAIL VIEW LOGIC
+    // =========================
+    function openGoalDetail(goalId) {
+      const goal = goals.find(g => g.id === goalId);
+      if (!goal) return;
+
+      currentGoalId = goalId;
+      detailTitle.textContent = goal.title;
+      detailProof.textContent = "Proof type: " + goal.proof;
+
+      // Reset inputs
+      photoInput.value = "";
+      reflectionText.value = "";
+      wordCountEl.textContent = "0 words";
+      detailMessage.textContent = "";
+      detailMessage.className = "message";
+
+      updateCompletionButtonState();
+
+      overviewView.style.display = "none";
+      detailView.style.display = "block";
+    }
+
+    function goBackToOverview() {
+      detailView.style.display = "none";
+      overviewView.style.display = "block";
+      currentGoalId = null;
+      renderGoalsOverview();
+    }
+
+    backToOverviewBtn.addEventListener("click", goBackToOverview);
+
+    // Word count & completion rule
+    reflectionText.addEventListener("input", () => {
+      const words = reflectionText.value
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      wordCountEl.textContent = words.length + " words";
+      updateCompletionButtonState();
+    });
+
+    photoInput.addEventListener("change", updateCompletionButtonState);
+
+    function updateCompletionButtonState() {
+      const hasPhoto = photoInput.files && photoInput.files.length > 0;
+      const words = reflectionText.value
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      const hasEnoughWords = words.length >= 50;
+
+      const canComplete = hasPhoto || hasEnoughWords;
+      completeGoalBtn.disabled = !canComplete;
+    }
+
+    // =========================
+    // 6. EMAIL SENDING (EmailJS)
+    // =========================
+    async function readFilesAsBase64(files) {
+      const readers = [];
+      const maxFiles = Math.min(files.length, 3); // limit to 3 images
+
+      for (let i = 0; i < maxFiles; i++) {
+        const file = files[i];
+        readers.push(
+          new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          })
+        );
+      }
+
+      return Promise.all(readers);
+    }
+
+    async function sendGoalByEmail(goal, text, files) {
+      if (EMAILJS_PUBLIC_KEY === "YOUR_PUBLIC_KEY_HERE") {
+        throw new Error("EmailJS is not configured. Please set your keys in the script.");
+      }
+
+      let imagesBase64 = [];
+      if (files && files.length > 0) {
+        imagesBase64 = await readFilesAsBase64(files);
+      }
+
+      // These template parameters must match your EmailJS template
+      const templateParams = {
+        to_email: "lena.punzet@gmail.com",
+        goal_id: goal.id,
+        goal_title: goal.title,
+        proof_type: goal.proof,
+        reflection_text: text || "(no text provided)",
+        // Join base64 strings; in EmailJS template you can show them or use as attachments
+        images_base64: imagesBase64.join("\n\n")
+      };
+
+      return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+    }
+
+    completeGoalBtn.addEventListener("click", async () => {
+      if (!currentGoalId) return;
+      const goal = goals.find(g => g.id === currentGoalId);
+      if (!goal) return;
+
+      const files = photoInput.files;
+      const text = reflectionText.value.trim();
+
+      const hasPhoto = files && files.length > 0;
+      const words = text.split(/\s+/).filter(Boolean);
+      const hasEnoughWords = words.length >= 50;
+
+      if (!hasPhoto && !hasEnoughWords) {
+        detailMessage.textContent = "You need at least one photo or a reflection of 50+ words.";
+        detailMessage.className = "message error";
+        return;
+      }
+
+      completeGoalBtn.disabled = true;
+      completeGoalBtn.textContent = "Sending...";
+      detailMessage.textContent = "";
+      detailMessage.className = "message";
+
+      try {
+        await sendGoalByEmail(goal, text, files);
+        // Mark as completed locally
+        if (!completedGoals.includes(goal.id)) {
+          completedGoals.push(goal.id);
+          saveCompletedGoals();
+        }
+
+        detailMessage.textContent = "Goal sent successfully and marked as completed.";
+        detailMessage.className = "message success";
+        completeGoalBtn.textContent = "Completed";
+        setTimeout(goBackToOverview, 1200);
+      } catch (err) {
+        console.error(err);
+        detailMessage.textContent = "There was an error sending the email. Please check your EmailJS configuration.";
+        detailMessage.className = "message error";
+        completeGoalBtn.disabled = false;
+        completeGoalBtn.textContent = "Mark goal as completed & send";
+      }
+    });
+
+    // =========================
+    // 7. INITIAL RENDER
+    // =========================
+    renderGoalsOverview();
+  </script>
+</body>
+</html>
